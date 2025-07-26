@@ -4,7 +4,7 @@ import threading
 
 def run_main(window_title):
     print(f"Starting process for window: {window_title}")
-    process = subprocess.Popen(["python3", "src/main.py", "--window", window_title], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    process = subprocess.Popen(["python3", "-m", "src.main", "--window", window_title], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout, stderr = process.communicate()
     print(f"Finished process for window: {window_title}")
     if stdout:
