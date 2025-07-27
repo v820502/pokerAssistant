@@ -11,7 +11,8 @@ from src.capture.capture import capture_window
 class TestCapture(unittest.TestCase):
 
     @patch('src.capture.capture.mss')
-    def test_capture_window_found(self, mock_mss):
+    @patch('src.capture.capture.find_window_by_title')
+    def test_capture_window_found(self, mock_find_window, mock_mss):
         """
         Test that capture_window correctly calls mss functions when the window is found.
         """
@@ -19,13 +20,8 @@ class TestCapture(unittest.TestCase):
         mock_sct_instance = MagicMock()
         mock_mss.mss.return_value.__enter__.return_value = mock_sct_instance
 
-        # Mock a window
-        # In the original code, the title is checked inside a loop of monitors.
-        # We need to replicate that structure for the mock.
-        mock_window = MagicMock()
-        mock_window.title = "Calculator"
-        mock_sct_instance.enum_windows.return_value = [mock_window]
-        mock_sct_instance.monitors = [1] # Mock at least one monitor to enter the loop
+        # Mock window geometry returned by find_window_by_title
+        mock_find_window.return_value = {"left": 0, "top": 0, "width": 100, "height": 100}
 
         # Mock the grab function
         mock_sct_instance.grab.return_value = "screenshot_data"
@@ -35,31 +31,33 @@ class TestCapture(unittest.TestCase):
 
         # Assert
         mock_mss.mss.assert_called_once()
-        mock_sct_instance.enum_windows.assert_called()
-        mock_sct_instance.grab.assert_called_with(mock_window)
+        mock_find_window.assert_called_with("Calculator")
+        mock_sct_instance.grab.assert_called_with({"left": 0, "top": 0, "width": 100, "height": 100})
         self.assertEqual(result, "screenshot_data")
 
     @patch('src.capture.capture.mss')
-    def test_capture_window_not_found(self, mock_mss):
+    @patch('src.capture.capture.find_window_by_title')
+    def test_capture_window_not_found(self, mock_find_window, mock_mss):
         """
-        Test that capture_window returns None when the window is not found.
+        Test that capture_window returns fullscreen capture when the window is not found.
         """
         # Arrange
         mock_sct_instance = MagicMock()
         mock_mss.mss.return_value.__enter__.return_value = mock_sct_instance
 
-        # Mock no windows found
-        mock_sct_instance.enum_windows.return_value = []
-        mock_sct_instance.monitors = [1] # Mock at least one monitor
+        # Mock no window found
+        mock_find_window.return_value = None
+        mock_sct_instance.monitors = [None, {"left": 0, "top": 0, "width": 1920, "height": 1080}]  # Mock monitors list
+        mock_sct_instance.grab.return_value = "fullscreen_data"
 
         # Act
         result = capture_window("NonExistentWindow")
 
         # Assert
         mock_mss.mss.assert_called_once()
-        mock_sct_instance.enum_windows.assert_called()
-        mock_sct_instance.grab.assert_not_called()
-        self.assertIsNone(result)
+        mock_find_window.assert_called_with("NonExistentWindow")
+        mock_sct_instance.grab.assert_called_with(mock_sct_instance.monitors[1])
+        self.assertEqual(result, "fullscreen_data")
 
 if __name__ == '__main__':
     unittest.main()

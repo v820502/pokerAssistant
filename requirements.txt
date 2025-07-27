@@ -1,0 +1,17 @@
+mss
+python-xlib; sys_platform == 'linux'
+Pillow
+opencv-python
+numpy
+# VLM 相關依賴
+openai>=1.0.0
+anthropic>=0.18.0
+google-generativeai>=0.3.0
+aiohttp>=3.8.0
+# 本地 VLM 依賴 (可選)
+transformers>=4.30.0
+torch>=2.0.0
+accelerate>=0.20.0
+# 測試依賴
+pytest
+pytest-asyncio

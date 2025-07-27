@@ -1,19 +1,90 @@
-# TODO List
+# 專案待辦事項
 
-## Next Steps (Post-W4)
+## 🎯 專案現況（2025-01-20）
 
-- [ ] **W5: EV Module (`ev/`)**
-  - [ ] Implement `wasm-postflop` wrapper.
-  - [ ] Create unit tests for EV calculation.
+### ✅ 已完成 - MVP 功能（假資料版本）
+- [x] **W1: 視窗擷取 + 遮罩顯示** - 100% 完成
+  - [x] 使用 Xlib 進行跨平台視窗擷取
+  - [x] 半透明 Tkinter 遮罩顯示
+  - [x] 自動關閉機制（3秒）
+- [x] **W2: 影像處理模組（假資料）** - MVP 完成
+  - [x] 圖像預處理 (resize + JPEG 壓縮)
+  - [x] 假的遊戲狀態提取
+- [x] **W3: MVP 整合** - 100% 完成
+  - [x] 完整的 pipeline：擷取→處理→顯示
+  - [x] 延遲統計和效能監控
+- [x] **W4 部分: 隨機化決策** - 基本完成
+  - [x] 溫度參數控制的隨機決策
+  - [x] 基本的 EV 字典處理
 
-- [ ] **W6: Memory Module (`memory/`)**
-  - [ ] Implement Redis connection and `append`/`retrieve` functions.
-  - [ ] Create unit tests for memory operations.
+---
 
-- [ ] **Integration:**
-  - [ ] Integrate `ev` and `decision` modules into `main.py`.
-  - [ ] Integrate `memory` module to store game history.
+## 🚧 待修正 - MVP 品質改善
+- [ ] **修正單元測試**
+  - [ ] 更新 `test_capture.py`（移除 pygetwindow 相關測試）
+  - [ ] 更新 `test_overlay.py`（調整透明度參數）
+- [ ] **修正壓力測試**
+  - [ ] 解決環境變數 ($DISPLAY) 問題
+  - [ ] 改善多程序環境支援
 
-- [ ] **Documentation:**
-  - [ ] Finalize `DESIGN.md` and `TESTING.md` for v1.0.
-  - [ ] Create a comprehensive `README.md` for project setup and usage.
+---
+
+## 🎯 未來實作 - 真實功能
+### Phase 1: 真實視覺識別
+- [ ] **整合真實 VLM API**
+  - [ ] 支援 OpenAI GPT-4 Vision
+  - [ ] 支援 Claude 3 Vision
+  - [ ] 支援本地模型（如 LLaVA）
+- [ ] **撲克牌辨識**
+  - [ ] 卡牌識別（花色、點數）
+  - [ ] 玩家手牌檢測
+  - [ ] 公共牌識別
+  - [ ] 籌碼和底池金額識別
+
+### Phase 2: 策略引擎
+- [ ] **EV 計算模組**
+  - [ ] 手牌勝率計算
+  - [ ] 底池賠率分析
+  - [ ] 位置因素考量
+- [ ] **決策引擎**
+  - [ ] 基於 EV 的決策邏輯
+  - [ ] 詐唬頻率控制
+  - [ ] 對手模型建立
+
+### Phase 3: 進階功能
+- [ ] **記憶系統**
+  - [ ] 對手行為記錄
+  - [ ] 歷史數據分析
+  - [ ] 學習和適應機制
+- [ ] **風險管理**
+  - [ ] 資金管理
+  - [ ] 止損機制
+  - [ ] 風險評估
+
+---
+
+## 🔧 技術債務
+- [ ] **依賴管理**
+  - [x] 移除不穩定的 pygetwindow
+  - [ ] 評估其他第三方依賴的穩定性
+- [ ] **錯誤處理**
+  - [ ] 統一的異常處理機制
+  - [ ] 用戶友好的錯誤訊息
+- [ ] **效能優化**
+  - [ ] 圖像處理效能調優
+  - [ ] 記憶體使用優化
+  - [ ] 響應時間改善
+
+---
+
+## 📚 文件改善
+- [ ] **API 文件**
+  - [ ] 各模組的詳細 API 說明
+  - [ ] 使用範例和最佳實踐
+- [ ] **部署指南**
+  - [ ] 多平台安裝指南
+  - [ ] 故障排除手冊
+- [ ] **貢獻指南**
+  - [ ] 開發環境設置
+  - [ ] 程式碼規範
+  - [ ] 測試標準
